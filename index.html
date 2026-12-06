@@ -598,19 +598,26 @@
                     </div>
                 ` : '';
 
-                const linksHtml = (data.links || []).map((link) => `
-                    <a href="${escapeHtml(normalizeUrl(link.url))}" target="_blank" rel="noopener noreferrer"
-                        class="group flex items-center justify-between p-3.5 rounded-2xl border ${theme.cardClass} shadow-sm hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200">
-                        <div class="flex items-center gap-3 overflow-hidden">
-                            <div class="w-9 h-9 rounded-xl ${theme.iconBoxClass} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                                <i data-lucide="${escapeHtml(link.icon || 'globe')}" class="w-4 h-4"></i>
-                            </div>
-                            <span class="font-semibold text-xs sm:text-sm truncate">${escapeHtml(link.title || 'Tautan')}</span>
-                        </div>
-                        <i data-lucide="chevron-right" class="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
-                    </a>
-                `).join('');
+const linksHtml = (data.links || []).map((link) => {
+    const iconVal = String(link.icon || 'globe').trim();
+    const isImageIcon = /^(https?:\/\/|\.?\/|assets\/)/i.test(iconVal) || /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(iconVal);
+    const iconMarkup = isImageIcon
+        ? `<img src="${escapeHtml(iconVal)}" alt="${escapeHtml(link.title || 'Logo')}" class="w-6 h-6 rounded-md object-cover">`
+        : `<i data-lucide="${escapeHtml(iconVal)}" class="w-4 h-4"></i>`;
 
+    return `
+        <a href="${escapeHtml(normalizeUrl(link.url))}" target="_blank" rel="noopener noreferrer"
+            class="group flex items-center justify-between p-3.5 rounded-2xl border ${theme.cardClass} shadow-sm hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200">
+            <div class="flex items-center gap-3 overflow-hidden">
+                <div class="w-9 h-9 rounded-xl ${theme.iconBoxClass} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    ${iconMarkup}
+                </div>
+                <span class="font-semibold text-xs sm:text-sm truncate">${escapeHtml(link.title || 'Tautan')}</span>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+        </a>
+    `;
+}).join('');
                 const footerHtml = isPublic ? `
                     <div class="mt-12 pt-6 text-center">
                         <button type="button" onclick="navigateToLanding()"
