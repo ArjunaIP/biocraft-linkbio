@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioCraft — Link-in-Bio Builder Instan</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                        'slide-up': 'slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#070b14] text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+
+    <!-- =========================================================
+         VIEW 1: LANDING PAGE
+    ========================================================== -->
+    <div id="viewLanding" class="relative min-h-screen flex flex-col justify-between overflow-hidden">
+        <!-- Ambient Glassmorphism Glow -->
+        <div class="fixed inset-0 pointer-events-none select-none z-0">
+            <div class="pointer-events-none absolute -top-32 left-1/4 w-96 h-96 bg-indigo-600/25 rounded-full blur-3xl"></div>
+            <div class="pointer-events-none absolute bottom-10 right-1/4 w-96 h-96 bg-fuchsia-600/20 rounded-full blur-3xl"></div>
+        </div>
+
+        <!-- Navbar -->
+        <header class="relative z-20 max-w-6xl w-full mx-auto px-6 py-6 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="font-extrabold text-lg tracking-tight text-white">BioCraft</span>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="relative z-20 max-w-4xl mx-auto px-6 py-12 text-center animate-slide-up">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 mb-6">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>Tanpa Login • Tanpa Server • Langsung Jadi</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+                Satu Tautan Estetik untuk <br class="hidden sm:block">
+                <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Semua Identitas Digitalmu</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
+                Rancang halaman Link-in-Bio profesional dalam hitungan detik dengan pratinjau langsung, pilihan tema premium, dan tautan instan yang siap dibagikan ke seluruh media sosial.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="relative z-30 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button type="button" id="btnStartBuilder" onclick="window.navigateToBuilder()"
+                    class="relative z-30 cursor-pointer w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-sm font-bold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-xl shadow-indigo-600/30 hover:-translate-y-0.5 active:scale-[0.99] transition-all">
+                    <span>Buat Link-in-Bio Sekarang</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 pointer-events-none"></i>
+                </button>
+
+                <button type="button" id="btnSampleProfile" onclick="window.openSampleProfile()"
+                    class="relative z-30 cursor-pointer w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 backdrop-blur-md hover:-translate-y-0.5 transition-all">
+                    <i data-lucide="eye" class="w-4 h-4 text-indigo-400 pointer-events-none"></i>
+                    <span>Lihat Contoh Profil</span>
+                </button>
+            </div>
+
+            <!-- Feature Highlights -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-16 text-left">
+                <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-3">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-sm mb-1">Live Mobile Preview</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Lihat setiap perubahan nama, tema, dan tautan secara real-time di bingkai layar ponsel.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-3">
+                        <i data-lucide="palette" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-sm mb-1">4 Tema Eksklusif</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Pilih gaya Dark Minimalist, Ocean Blue, Sunset Gradient, atau Cyber Purple sesuai karaktermu.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md">
+                    <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center mb-3">
+                        <i data-lucide="share-2" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-sm mb-1">Link Instan Siap Bagikan</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Seluruh konfigurasi dikemas otomatis ke dalam tautan unik yang bisa langsung dibuka siapa saja.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="relative z-10 py-6 text-center text-xs text-slate-500">
+            &copy; 2026 BioCraft Link-in-Bio Builder. Dibuat untuk kreator modern.
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         VIEW 2: BUILDER & LIVE PREVIEW
+    ========================================================== -->
+    <div id="viewBuilder" class="hidden min-h-screen flex flex-col bg-[#070b14]">
+        <!-- Top Builder Bar -->
+        <header class="sticky top-0 z-30 bg-[#070b14]/85 backdrop-blur-xl border-b border-white/10 px-4 sm:px-6 py-3.5">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+                <button type="button" onclick="navigateToLanding()"
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Beranda</span>
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <span class="hidden sm:inline-block text-xs text-slate-400 mr-2">Editor Link-in-Bio</span>
+                    <button type="button" id="btnPublish" onclick="window.publishProfile()"
+                        class="relative z-30 cursor-pointer inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-600/25 active:scale-95 transition-all">
+                        <i data-lucide="rocket" class="w-4 h-4 pointer-events-none"></i>
+                        <span>Publikasikan & Buat Link</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Tab Switcher -->
+            <div class="lg:hidden grid grid-cols-2 gap-2 mt-3 p-1 rounded-xl bg-white/5 border border-white/10">
+                <button type="button" id="tabEditorBtn" onclick="switchMobileTab('editor')"
+                    class="py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-all flex items-center justify-center gap-1.5">
+                    <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Editor
+                </button>
+                <button type="button" id="tabPreviewBtn" onclick="switchMobileTab('preview')"
+                    class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Live Preview
+                </button>
+            </div>
+        </header>
+
+        <!-- Main 2-Column Workspace -->
+        <div class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 p-4 sm:p-6">
+            
+            <!-- Left Column: Form Editor (7 cols on lg) -->
+            <div id="builderEditorPane" class="lg:col-span-7 space-y-6 pb-12">
+                
+                <!-- Card 1: Identitas Profil -->
+                <section class="p-5 sm:p-6 rounded-3xl bg-white/[0.04] border border-white/10 backdrop-blur-md space-y-4">
+                    <div class="flex items-center gap-2 text-indigo-400">
+                        <i data-lucide="user-circle" class="w-5 h-5"></i>
+                        <h2 class="font-bold text-base text-white">1. Profil & Identitas</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Nama / Username</label>
+                            <input id="edName" type="text" placeholder="Contoh: Raka Pratama"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Badge Status (Opsional)</label>
+                            <input id="edStatus" type="text" placeholder="Contoh: Open Commission"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Bio Singkat</label>
+                        <textarea id="edBio" rows="2" placeholder="Ceritakan sedikit tentang dirimu atau karyamu..."
+                            class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="edAvatarFile" class="block text-xs font-medium text-slate-400 mb-1.5">Foto Profil / Logo</label>
+                        <label for="edAvatarFile"
+                            class="flex items-center justify-between gap-3 w-full px-4 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-dashed border-white/20 hover:border-indigo-400/60 cursor-pointer transition-all mb-3">
+                            <div class="flex items-center gap-3 overflow-hidden">
+                                <img id="edAvatarThumb" src="" alt="Preview"
+                                    onerror="this.src='https://placehold.co/150x150/1e293b/f8fafc?text=Foto'"
+                                    class="w-10 h-10 rounded-full object-cover border border-white/15 shrink-0">
+                                <div class="overflow-hidden">
+                                    <p id="edAvatarFileName" class="text-xs font-semibold text-white truncate">Pilih file gambar dari perangkat...</p>
+                                    <p class="text-[11px] text-slate-400">Otomatis crop 150x150px &amp; kompres ringan</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shrink-0">Choose File</span>
+                        </label>
+                        <input id="edAvatarFile" type="file" accept="image/*" class="hidden">
+                        
+                        <!-- Avatar Presets -->
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="text-xs text-slate-400">Preset Avatar:</span>
+                            <div id="avatarPresetsContainer" class="flex items-center gap-2"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 2: Pilihan Tema Warna -->
+                <section class="p-5 sm:p-6 rounded-3xl bg-white/[0.04] border border-white/10 backdrop-blur-md space-y-4">
+                    <div class="flex items-center gap-2 text-purple-400">
+                        <i data-lucide="palette" class="w-5 h-5"></i>
+                        <h2 class="font-bold text-base text-white">2. Pilih Tema Warna</h2>
+                    </div>
+
+                    <div id="themeSelectorGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </section>
+
+                <!-- Card 3: Daftar Tautan Dinamis -->
+                <section class="p-5 sm:p-6 rounded-3xl bg-white/[0.04] border border-white/10 backdrop-blur-md space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-pink-400">
+                            <i data-lucide="link" class="w-5 h-5"></i>
+                            <h2 class="font-bold text-base text-white">3. Daftar Tautan</h2>
+                        </div>
+                        <button type="button" id="btnAddLink"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow transition-all">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Tambah Tautan</span>
+                        </button>
+                    </div>
+
+                    <div id="editorLinksList" class="space-y-3">
+                        <!-- Dynamic link editor items -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Live Mobile Frame Preview (5 cols on lg) -->
+            <div id="builderPreviewPane" class="hidden lg:flex lg:col-span-5 flex-col items-center justify-start lg:sticky lg:top-24 h-fit pb-10">
+                <div class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-3">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Pratinjau Langsung (Mobile View)</span>
+                </div>
+
+                <!-- Phone Bezel Frame -->
+                <div class="relative w-full max-w-[360px] h-[680px] rounded-[46px] p-3 bg-slate-900 border-[4px] border-slate-700/80 shadow-2xl shadow-black/80">
+                    <!-- Dynamic Island / Notch -->
+                    <div class="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-full z-20 flex items-center justify-end px-2">
+                        <span class="w-2 h-2 rounded-full bg-slate-800"></span>
+                    </div>
+
+                    <!-- Phone Screen Container -->
+                    <div id="phonePreviewScreen" class="w-full h-full rounded-[34px] overflow-y-auto overflow-x-hidden transition-all duration-300 relative">
+                        <!-- Profile content rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 3: PUBLIC PROFILE VIEW (#p=...)
+    ========================================================== -->
+    <div id="viewPublic" class="hidden min-h-screen w-full transition-colors duration-300 flex flex-col justify-between">
+        <div id="publicProfileContainer" class="flex-1 w-full">
+            <!-- Public profile rendered here -->
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL: PUBLISH & SHARE LINK
+    ========================================================== -->
+    <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+        <div class="w-full max-w-md rounded-3xl bg-slate-900 border border-white/15 p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-white">Halaman Siap Dibagikan!</h3>
+                        <p class="text-xs text-slate-400">Salin tautan unik di bawah ini</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePublishModal()" class="p-1.5 rounded-full hover:bg-white/10 text-slate-400">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Share URL Box -->
+            <div class="p-3 rounded-2xl bg-black/50 border border-white/10 flex items-center gap-2">
+                <input id="generatedShareUrl" type="text" readonly
+                    class="flex-1 bg-transparent text-xs text-indigo-300 font-mono focus:outline-none truncate">
+                <button type="button" id="btnCopyShareUrl"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shrink-0 flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copy Link</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button type="button" onclick="closePublishModal()"
+                    class="py-3 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors">
+                    Lanjut Edit
+                </button>
+                <button type="button" id="btnOpenPublicPage"
+                    class="py-3 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white flex items-center justify-center gap-1.5 shadow-lg shadow-indigo-600/25 transition-all">
+                    <span>Buka Halaman</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION
+    ========================================================== -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-slate-900 text-xs font-bold shadow-2xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+        <span id="toastMessage">Link berhasil disalin!</span>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT LOGIC
+    ========================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 4 Pilihan Tema Warna Lengkap
+            const THEMES = {
+                dark: {
+                    id: 'dark',
+                    name: 'Dark Minimalist',
+                    swatch: 'from-slate-800 to-slate-950',
+                    bgClass: 'bg-[#090d16] text-slate-100',
+                    glowA: 'bg-indigo-600/20',
+                    glowB: 'bg-slate-600/20',
+                    ringClass: 'from-indigo-500 via-slate-400 to-purple-500',
+                    badgeClass: 'bg-white/10 border-white/15 text-slate-200',
+                    dotClass: 'bg-emerald-400',
+                    subTextClass: 'text-slate-400',
+                    cardClass: 'bg-white/[0.06] hover:bg-white/[0.12] border-white/10 text-white',
+                    iconBoxClass: 'bg-white/10 text-indigo-400',
+                    footerBtnClass: 'bg-white/10 hover:bg-white/15 text-slate-300 border-white/10'
+                },
+                ocean: {
+                    id: 'ocean',
+                    name: 'Ocean Blue',
+                    swatch: 'from-cyan-500 to-blue-800',
+                    bgClass: 'bg-gradient-to-b from-[#041e30] via-[#062c43] to-[#031524] text-cyan-50',
+                    glowA: 'bg-cyan-400/25',
+                    glowB: 'bg-blue-500/25',
+                    ringClass: 'from-cyan-400 via-sky-300 to-blue-500',
+                    badgeClass: 'bg-cyan-400/15 border-cyan-300/30 text-cyan-200',
+                    dotClass: 'bg-cyan-300',
+                    subTextClass: 'text-cyan-200/75',
+                    cardClass: 'bg-cyan-950/50 hover:bg-cyan-900/60 border-cyan-400/20 text-white backdrop-blur-md',
+                    iconBoxClass: 'bg-cyan-400/15 text-cyan-300',
+                    footerBtnClass: 'bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-100 border-cyan-300/25'
+                },
+                sunset: {
+                    id: 'sunset',
+                    name: 'Sunset Gradient',
+                    swatch: 'from-amber-500 via-orange-600 to-rose-700',
+                    bgClass: 'bg-gradient-to-br from-[#2a0c18] via-[#3b1219] to-[#1c0914] text-amber-50',
+                    glowA: 'bg-orange-500/25',
+                    glowB: 'bg-rose-500/25',
+                    ringClass: 'from-amber-400 via-orange-500 to-rose-500',
+                    badgeClass: 'bg-amber-400/15 border-amber-300/30 text-amber-200',
+                    dotClass: 'bg-amber-400',
+                    subTextClass: 'text-rose-200/75',
+                    cardClass: 'bg-white/[0.08] hover:bg-white/[0.14] border-orange-300/20 text-white backdrop-blur-md',
+                    iconBoxClass: 'bg-gradient-to-br from-amber-500/25 to-rose-500/25 text-amber-300',
+                    footerBtnClass: 'bg-white/10 hover:bg-white/15 text-amber-100 border-amber-300/20'
+                },
+                cyber: {
+                    id: 'cyber',
+                    name: 'Cyber Purple',
+                    swatch: 'from-fuchsia-600 via-purple-700 to-indigo-900',
+                    bgClass: 'bg-gradient-to-b from-[#160829] via-[#1f0a3a] to-[#0d041a] text-purple-50',
+                    glowA: 'bg-fuchsia-500/25',
+                    glowB: 'bg-violet-600/25',
+                    ringClass: 'from-fuchsia-400 via-purple-400 to-cyan-400',
+                    badgeClass: 'bg-fuchsia-500/20 border-fuchsia-400/35 text-fuchsia-200',
+                    dotClass: 'bg-fuchsia-400',
+                    subTextClass: 'text-purple-200/75',
+                    cardClass: 'bg-purple-950/50 hover:bg-purple-900/60 border-fuchsia-400/25 text-white backdrop-blur-md',
+                    iconBoxClass: 'bg-fuchsia-500/20 text-fuchsia-300',
+                    footerBtnClass: 'bg-fuchsia-500/15 hover:bg-fuchsia-500/25 text-fuchsia-100 border-fuchsia-400/25'
+                }
+            };
+
+            // Preset Avatar Siap Klik
+            const AVATAR_PRESETS = [
+                'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+                'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
+                'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80',
+                'https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=300&q=80',
+                'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=300&q=80'
+            ];
+
+            // Pilihan Ikon Tautan
+            const ICON_LIST = [
+                { value: 'youtube', label: 'YouTube' },
+                { value: 'instagram', label: 'Instagram' },
+                { value: 'music-2', label: 'TikTok' },
+                { value: 'twitter', label: 'X / Twitter' },
+                { value: 'message-circle', label: 'WhatsApp / Chat' },
+                { value: 'send', label: 'Telegram' },
+                { value: 'github', label: 'GitHub' },
+                { value: 'linkedin', label: 'LinkedIn' },
+                { value: 'shopping-bag', label: 'Toko / Katalog' },
+                { value: 'coffee', label: 'Donasi / Traktir' },
+                { value: 'globe', label: 'Website / Portfolio' },
+                { value: 'mail', label: 'Email' }
+            ];
+
+            // State Default Builder
+            const DEFAULT_STATE = {
+                name: 'Nadia Kusuma (@nadiacreates)',
+                status: 'Open for Collab',
+                bio: 'Digital Creator & UI Designer. Berbagi inspirasi desain, produk digital, dan rekomendasi gear harian.',
+                avatar: AVATAR_PRESETS[0],
+                theme: 'cyber',
+                links: [
+                    { title: 'Portfolio & Studi Kasus UI/UX', url: 'https://dribbble.com', icon: 'globe' },
+                    { title: 'YouTube — Tutorial Desain', url: 'https://youtube.com', icon: 'youtube' },
+                    { title: 'Instagram (@nadiacreates)', url: 'https://instagram.com', icon: 'instagram' },
+                    { title: 'Download Template Gratis', url: 'https://gumroad.com', icon: 'shopping-bag' },
+                    { title: 'Traktir Kopi via Saweria', url: 'https://saweria.co', icon: 'coffee' }
+                ]
+            };
+
+            let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            let toastTimeout = null;
+
+            // =========================================================
+            // BASE64 UTF-8 SAFE ENCODE & DECODE
+            // =========================================================
+            function encodeStateToBase64(obj) {
+                try {
+                    const jsonStr = JSON.stringify(obj);
+                    const utf8Bytes = new TextEncoder().encode(jsonStr);
+                    let binaryStr = '';
+                    utf8Bytes.forEach((b) => { binaryStr += String.fromCharCode(b); });
+                    return btoa(binaryStr);
+                } catch (e) {
+                    console.error('Encode error:', e);
+                    return '';
+                }
+            }
+
+            function decodeBase64ToState(base64Str) {
+                try {
+                    const binaryStr = atob(base64Str);
+                    const bytes = new Uint8Array(binaryStr.length);
+                    for (let i = 0; i < binaryStr.length; i++) {
+                        bytes[i] = binaryStr.charCodeAt(i);
+                    }
+                    const jsonStr = new TextDecoder().decode(bytes);
+                    const parsed = JSON.parse(jsonStr);
+                    if (!parsed || typeof parsed !== 'object') return null;
+                    return {
+                        name: parsed.name || 'Kreator',
+                        status: parsed.status || '',
+                        bio: parsed.bio || '',
+                        avatar: parsed.avatar || AVATAR_PRESETS[0],
+                        theme: THEMES[parsed.theme] ? parsed.theme : 'dark',
+                        links: Array.isArray(parsed.links) ? parsed.links : []
+                    };
+                } catch (e) {
+                    console.error('Decode error:', e);
+                    return null;
+                }
+            }
+
+            // =========================================================
+            // ROUTING & VIEW CONTROLLER (3 VIEWS)
+            // =========================================================
+            function refreshIcons() {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    try {
+                        window.lucide.createIcons();
+                    } catch (err) {
+                        console.warn('Lucide icon render skipped:', err);
+                    }
+                }
+            }
+
+            window.showView = function (viewId) {
+                ['viewLanding', 'viewBuilder', 'viewPublic'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    if (id === viewId) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                });
+                window.scrollTo(0, 0);
+                refreshIcons();
+            };
+
+            window.navigateToLanding = function () {
+                try {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                } catch (e) {
+                    window.location.hash = '';
+                }
+                window.showView('viewLanding');
+            };
+
+            window.navigateToBuilder = function () {
+                try {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                } catch (e) {
+                    window.location.hash = '';
+                }
+                syncInputsFromState();
+                renderBuilderControls();
+                renderLivePreview();
+                window.showView('viewBuilder');
+            };
+
+            window.openSampleProfile = function () {
+                const encoded = encodeStateToBase64(DEFAULT_STATE);
+                renderPublicView(DEFAULT_STATE);
+                window.showView('viewPublic');
+                try {
+                    history.replaceState(null, '', '#p=' + encoded);
+                } catch (e) {
+                    window.location.hash = 'p=' + encoded;
+                }
+            };
+
+            function handleRouteFromHash() {
+                const hash = window.location.hash || '';
+                if (hash.startsWith('#p=')) {
+                    const rawPayload = decodeURIComponent(hash.slice(3));
+                    const decodedData = decodeBase64ToState(rawPayload);
+                    if (decodedData) {
+                        renderPublicView(decodedData);
+                        window.showView('viewPublic');
+                        return;
+                    }
+                }
+                window.showView('viewLanding');
+            }
+
+            window.addEventListener('hashchange', handleRouteFromHash);
+
+            // =========================================================
+            // RENDER PROFILE HTML (SHARED BY LIVE PREVIEW & PUBLIC VIEW)
+            // =========================================================
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function normalizeUrl(url) {
+                const trimmed = (url || '').trim();
+                if (!trimmed) return '#';
+                if (/^https?:\/\//i.test(trimmed) || /^mailto:/i.test(trimmed)) return trimmed;
+                return 'https://' + trimmed;
+            }
+
+            function buildProfileMarkup(data, isPublic) {
+                const theme = THEMES[data.theme] || THEMES.dark;
+                const containerPadding = isPublic ? 'max-w-[480px] mx-auto px-5 pt-12 pb-12 min-h-screen flex flex-col justify-between' : 'px-4 pt-12 pb-8 min-h-full flex flex-col justify-between';
+
+                const statusHtml = data.status && data.status.trim() !== '' ? `
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold border ${theme.badgeClass} mb-3">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full ${theme.dotClass} opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 ${theme.dotClass}"></span>
+                        </span>
+                        <span>${escapeHtml(data.status)}</span>
+                    </div>
+                ` : '';
+
+                const linksHtml = (data.links || []).map((link) => `
+                    <a href="${escapeHtml(normalizeUrl(link.url))}" target="_blank" rel="noopener noreferrer"
+                        class="group flex items-center justify-between p-3.5 rounded-2xl border ${theme.cardClass} shadow-sm hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <div class="w-9 h-9 rounded-xl ${theme.iconBoxClass} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i data-lucide="${escapeHtml(link.icon || 'globe')}" class="w-4 h-4"></i>
+                            </div>
+                            <span class="font-semibold text-xs sm:text-sm truncate">${escapeHtml(link.title || 'Tautan')}</span>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                `).join('');
+
+                const footerHtml = isPublic ? `
+                    <div class="mt-12 pt-6 text-center">
+                        <button type="button" onclick="navigateToLanding()"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border ${theme.footerBtnClass} backdrop-blur-md transition-all hover:scale-105">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Buat Link-in-Bio milikmu sendiri</span>
+                        </button>
+                    </div>
+                ` : `
+                    <div class="mt-8 text-center">
+                        <span class="text-[10px] opacity-40">Powered by BioCraft</span>
+                    </div>
+                `;
+
+                return `
+                    <div class="relative w-full min-h-full ${theme.bgClass} overflow-hidden">
+                        <!-- Ambient Glow -->
+                        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                            <div class="absolute -top-20 -left-20 w-64 h-64 ${theme.glowA} rounded-full blur-3xl"></div>
+                            <div class="absolute bottom-10 -right-20 w-64 h-64 ${theme.glowB} rounded-full blur-3xl"></div>
+                        </div>
+
+                        <div class="relative z-10 ${containerPadding}">
+                            <div>
+                                <!-- Header -->
+                                <div class="flex flex-col items-center text-center mb-7">
+                                    <div class="p-1 rounded-full bg-gradient-to-tr ${theme.ringClass} shadow-lg mb-3.5">
+                                        <img src="${escapeHtml(data.avatar)}" alt="${escapeHtml(data.name)}"
+                                            onerror="this.src='https://placehold.co/200x200/1e293b/f8fafc?text=Avatar'"
+                                            class="${isPublic ? 'w-24 h-24' : 'w-20 h-20'} rounded-full object-cover border-2 border-black/40">
+                                    </div>
+                                    ${statusHtml}
+                                    <h1 class="${isPublic ? 'text-xl' : 'text-lg'} font-extrabold tracking-tight mb-1.5">${escapeHtml(data.name || 'Nama Kamu')}</h1>
+                                    <p class="${isPublic ? 'text-sm' : 'text-xs'} ${theme.subTextClass} max-w-xs leading-relaxed">${escapeHtml(data.bio)}</p>
+                                </div>
+
+                                <!-- Links List -->
+                                <div class="space-y-2.5">
+                                    ${linksHtml || `<p class="text-center text-xs opacity-50 py-6">Belum ada tautan ditambahkan.</p>`}
+                                </div>
+                            </div>
+
+                            ${footerHtml}
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderLivePreview() {
+                const screen = document.getElementById('phonePreviewScreen');
+                if (!screen) return;
+                screen.innerHTML = buildProfileMarkup(state, false);
+                refreshIcons();
+            }
+
+            function renderPublicView(data) {
+                const container = document.getElementById('publicProfileContainer');
+                if (!container) return;
+                container.innerHTML = buildProfileMarkup(data, true);
+                refreshIcons();
+            }
+
+            function renderPublicView(data) {
+                const container = document.getElementById('publicProfileContainer');
+                container.innerHTML = buildProfileMarkup(data, true);
+                lucide.createIcons();
+            }
+
+            // =========================================================
+            // BUILDER CONTROLS & FORM BINDINGS
+            // =========================================================
+            function updateAvatarThumb() {
+                const thumb = document.getElementById('edAvatarThumb');
+                if (thumb) thumb.src = state.avatar;
+            }
+
+            function compressImageToSquareBase64(file, size = 150, quality = 0.7) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            try {
+                                const canvas = document.createElement('canvas');
+                                canvas.width = size;
+                                canvas.height = size;
+                                const ctx = canvas.getContext('2d');
+
+                                // Center-crop persegi agar proporsional tanpa distorsi
+                                const minSide = Math.min(img.width, img.height);
+                                const sx = (img.width - minSide) / 2;
+                                const sy = (img.height - minSide) / 2;
+
+                                ctx.fillStyle = '#0f172a';
+                                ctx.fillRect(0, 0, size, size);
+                                ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+                                const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+                                resolve(compressedDataUrl);
+                            } catch (err) {
+                                reject(err);
+                            }
+                        };
+                        img.onerror = () => reject(new Error('Gagal memuat file gambar.'));
+                        img.src = event.target.result;
+                    };
+                    reader.onerror = () => reject(new Error('Gagal membaca file.'));
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function syncInputsFromState() {
+                document.getElementById('edName').value = state.name;
+                document.getElementById('edStatus').value = state.status;
+                document.getElementById('edBio').value = state.bio;
+                updateAvatarThumb();
+            }
+
+            function renderBuilderControls() {
+                // 1. Avatar Presets
+                const presetsWrap = document.getElementById('avatarPresetsContainer');
+                presetsWrap.innerHTML = AVATAR_PRESETS.map((url) => `
+                    <button type="button" data-avatar="${url}"
+                        class="avatar-preset-btn w-9 h-9 rounded-full overflow-hidden border-2 ${state.avatar === url ? 'border-indigo-500 scale-110' : 'border-transparent opacity-75 hover:opacity-100'} transition-all">
+                        <img src="${url}" alt="Preset" class="w-full h-full object-cover">
+                    </button>
+                `).join('');
+
+                presetsWrap.querySelectorAll('.avatar-preset-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        state.avatar = btn.dataset.avatar;
+                        const fileLabel = document.getElementById('edAvatarFileName');
+                        const fileInput = document.getElementById('edAvatarFile');
+                        if (fileLabel) fileLabel.textContent = 'Menggunakan Preset Avatar';
+                        if (fileInput) fileInput.value = '';
+                        updateAvatarThumb();
+                        renderBuilderControls();
+                        renderLivePreview();
+                    });
+                });
+
+                // 2. Theme Selector Cards
+                const themeGrid = document.getElementById('themeSelectorGrid');
+                themeGrid.innerHTML = Object.values(THEMES).map((t) => {
+                    const active = state.theme === t.id;
+                    return `
+                        <button type="button" data-theme-id="${t.id}"
+                            class="theme-card-btn p-3 rounded-2xl border text-left transition-all ${active ? 'border-indigo-500 bg-indigo-500/15 ring-2 ring-indigo-500/40' : 'border-white/10 bg-slate-900/70 hover:border-white/25'}">
+                            <div class="w-full h-8 rounded-xl bg-gradient-to-r ${t.swatch} mb-2 border border-white/10"></div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-white truncate">${t.name}</span>
+                                ${active ? '<i data-lucide="check" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>' : ''}
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                themeGrid.querySelectorAll('.theme-card-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        state.theme = btn.dataset.themeId;
+                        renderBuilderControls();
+                        renderLivePreview();
+                    });
+                });
+
+                // 3. Dynamic Links List
+                const listEl = document.getElementById('editorLinksList');
+                listEl.innerHTML = '';
+
+                state.links.forEach((link, idx) => {
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'p-3.5 rounded-2xl bg-slate-900/80 border border-white/10 space-y-2.5';
+
+                    const iconOptions = ICON_LIST.map((ic) =>
+                        `<option value="${ic.value}" ${link.icon === ic.value ? 'selected' : ''}>${ic.label}</option>`
+                    ).join('');
+
+                    itemEl.innerHTML = `
+                        <div class="flex items-center gap-2">
+                            <select data-idx="${idx}" data-key="icon"
+                                class="ed-link-field px-2.5 py-2 rounded-xl bg-slate-800 border border-white/10 text-xs text-white focus:outline-none">
+                                ${iconOptions}
+                            </select>
+                            <input data-idx="${idx}" data-key="title" type="text" value="${escapeHtml(link.title)}" placeholder="Judul Tautan"
+                                class="ed-link-field flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-xs text-white focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                            
+                            <!-- Reorder & Delete Actions -->
+                            <div class="flex items-center gap-1">
+                                <button type="button" data-move="up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}
+                                    class="btn-move-link p-1.5 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-30 text-slate-300" title="Geser Atas">
+                                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button type="button" data-move="down" data-idx="${idx}" ${idx === state.links.length - 1 ? 'disabled' : ''}
+                                    class="btn-move-link p-1.5 rounded-lg bg-white/5 hover:bg-white/10 disabled:opacity-30 text-slate-300" title="Geser Bawah">
+                                    <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button type="button" data-del="${idx}"
+                                    class="btn-del-link p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400" title="Hapus Tautan">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <input data-idx="${idx}" data-key="url" type="url" value="${escapeHtml(link.url)}" placeholder="https://contoh.com"
+                            class="ed-link-field w-full px-3 py-2 rounded-xl bg-slate-800 border border-white/10 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                    `;
+                    listEl.appendChild(itemEl);
+                });
+
+                // Input listeners
+                listEl.querySelectorAll('.ed-link-field').forEach((field) => {
+                    field.addEventListener('input', (e) => {
+                        const i = Number(e.target.dataset.idx);
+                        const k = e.target.dataset.key;
+                        state.links[i][k] = e.target.value;
+                        renderLivePreview();
+                    });
+                });
+
+                // Reorder listeners
+                listEl.querySelectorAll('.btn-move-link').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const i = Number(btn.dataset.idx);
+                        const dir = btn.dataset.move;
+                        const targetIdx = dir === 'up' ? i - 1 : i + 1;
+                        if (targetIdx >= 0 && targetIdx < state.links.length) {
+                            const temp = state.links[i];
+                            state.links[i] = state.links[targetIdx];
+                            state.links[targetIdx] = temp;
+                            renderBuilderControls();
+                            renderLivePreview();
+                        }
+                    });
+                });
+
+                // Delete listeners
+                listEl.querySelectorAll('.btn-del-link').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const i = Number(btn.dataset.del);
+                        state.links.splice(i, 1);
+                        renderBuilderControls();
+                        renderLivePreview();
+                    });
+                });
+
+                lucide.createIcons();
+            }
+
+            // Profile Text Inputs Live Binding
+            document.getElementById('edName').addEventListener('input', (e) => {
+                state.name = e.target.value;
+                renderLivePreview();
+            });
+            document.getElementById('edStatus').addEventListener('input', (e) => {
+                state.status = e.target.value;
+                renderLivePreview();
+            });
+            document.getElementById('edBio').addEventListener('input', (e) => {
+                state.bio = e.target.value;
+                renderLivePreview();
+            });
+            document.getElementById('edAvatarFile').addEventListener('change', async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+
+                try {
+                    const compressedBase64 = await compressImageToSquareBase64(file, 150, 0.7);
+                    state.avatar = compressedBase64;
+                    const fileLabel = document.getElementById('edAvatarFileName');
+                    if (fileLabel) fileLabel.textContent = file.name;
+                    updateAvatarThumb();
+                    renderBuilderControls();
+                    renderLivePreview();
+                    showToast('Foto profil berhasil diunggah & dikompres!');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Gagal memproses file gambar.');
+                }
+            });
+
+            // Add New Link Button
+            document.getElementById('btnAddLink').addEventListener('click', () => {
+                state.links.push({
+                    title: 'Tautan Baru',
+                    url: 'https://',
+                    icon: 'globe'
+                });
+                renderBuilderControls();
+                renderLivePreview();
+            });
+
+            // Mobile Tab Switcher (Editor vs Preview)
+            window.switchMobileTab = function (tab) {
+                const editorPane = document.getElementById('builderEditorPane');
+                const previewPane = document.getElementById('builderPreviewPane');
+                const tabEdBtn = document.getElementById('tabEditorBtn');
+                const tabPrBtn = document.getElementById('tabPreviewBtn');
+
+                if (tab === 'editor') {
+                    editorPane.classList.remove('hidden');
+                    previewPane.classList.add('hidden');
+                    previewPane.classList.remove('flex');
+
+                    tabEdBtn.className = 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-all flex items-center justify-center gap-1.5';
+                    tabPrBtn.className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5';
+                } else {
+                    editorPane.classList.add('hidden');
+                    previewPane.classList.remove('hidden');
+                    previewPane.classList.add('flex');
+
+                    tabPrBtn.className = 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white transition-all flex items-center justify-center gap-1.5';
+                    tabEdBtn.className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5';
+                    renderLivePreview();
+                }
+            };
+
+            // =========================================================
+            // PUBLISH MODAL & SHAREABLE LINK GENERATION
+            // =========================================================
+            const publishModal = document.getElementById('publishModal');
+            let currentEncodedHash = '';
+
+            window.publishProfile = function () {
+                const encoded = encodeStateToBase64(state);
+                currentEncodedHash = '#p=' + encoded;
+                const baseUrl = window.location.href.split('#')[0];
+                const fullShareUrl = baseUrl + currentEncodedHash;
+
+                const shareInput = document.getElementById('generatedShareUrl');
+                if (shareInput) shareInput.value = fullShareUrl;
+
+                if (publishModal) {
+                    publishModal.classList.remove('hidden');
+                    publishModal.classList.add('flex');
+                }
+                refreshIcons();
+            };
+
+            window.closePublishModal = function () {
+                if (!publishModal) return;
+                publishModal.classList.add('hidden');
+                publishModal.classList.remove('flex');
+            };
+
+            if (publishModal) {
+                publishModal.addEventListener('click', (e) => {
+                    if (e.target === publishModal) window.closePublishModal();
+                });
+            }
+
+            // =========================================================
+            // DOMContentLoaded INITIALIZATION & EVENT BINDINGS
+            // =========================================================
+            document.addEventListener('DOMContentLoaded', () => {
+                const btnStart = document.getElementById('btnStartBuilder');
+                const btnSample = document.getElementById('btnSampleProfile');
+                const btnPublish = document.getElementById('btnPublish');
+                const btnCopy = document.getElementById('btnCopyShareUrl');
+                const btnOpenPublic = document.getElementById('btnOpenPublicPage');
+
+                if (btnStart) {
+                    btnStart.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        window.navigateToBuilder();
+                    });
+                }
+
+                if (btnSample) {
+                    btnSample.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        window.openSampleProfile();
+                    });
+                }
+
+                if (btnPublish) {
+                    btnPublish.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        window.publishProfile();
+                    });
+                }
+
+                if (btnCopy) {
+                    btnCopy.addEventListener('click', () => {
+                        const input = document.getElementById('generatedShareUrl');
+                        if (!input) return;
+                        input.select();
+                        input.setSelectionRange(0, 99999);
+                        try {
+                            document.execCommand('copy');
+                            showToast('Link berhasil disalin ke clipboard!');
+                        } catch (err) {
+                            showToast('Gagal menyalin link');
+                        }
+                    });
+                }
+
+                if (btnOpenPublic) {
+                    btnOpenPublic.addEventListener('click', () => {
+                        window.closePublishModal();
+                        const rawPayload = decodeURIComponent(currentEncodedHash.replace(/^#p=/, ''));
+                        const decoded = decodeBase64ToState(rawPayload) || state;
+                        renderPublicView(decoded);
+                        window.showView('viewPublic');
+                        try {
+                            history.replaceState(null, '', currentEncodedHash);
+                        } catch (e) {
+                            window.location.hash = currentEncodedHash;
+                        }
+                    });
+                }
+
+                // Jalankan routing awal saat DOM siap
+                handleRouteFromHash();
+            });
+
+            window.closePublishModal = function () {
+                publishModal.classList.add('hidden');
+                publishModal.classList.remove('flex');
+            };
+
+            publishModal.addEventListener('click', (e) => {
+                if (e.target === publishModal) closePublishModal();
+            });
+
+            document.getElementById('btnCopyShareUrl').addEventListener('click', () => {
+                const input = document.getElementById('generatedShareUrl');
+                input.select();
+                input.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                    showToast('Link berhasil disalin ke clipboard!');
+                } catch (err) {
+                    showToast('Gagal menyalin link');
+                }
+            });
+
+            document.getElementById('btnOpenPublicPage').addEventListener('click', () => {
+                closePublishModal();
+                window.location.hash = currentEncodedHash;
+            });
+
+            // =========================================================
+            // TOAST NOTIFICATION
+            // =========================================================
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toastMessage').textContent = msg;
+
+                toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 2400);
+            }
+
+            // Inisialisasi Awal
+            handleRouteFromHash();
+        })();
+    </script>
+</body>
+</html>
